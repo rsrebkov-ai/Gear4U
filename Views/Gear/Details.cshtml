@@ -1,0 +1,45 @@
+﻿@model Gear4U.Models.GearItem
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<section class="page-header modern-page-header">
+    <div class="container text-center">
+        <span class="mini-badge">Product Details</span>
+        <h1>Gear Details</h1>
+        <p>More information about this item.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="details-card modern-details-card">
+            <div class="row align-items-center g-4">
+                <div class="col-md-6">
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="details-image" />
+                </div>
+
+                <div class="col-md-6">
+                    <div class="listing-badge @(Model.IsStoreListing ? "badge-store" : "badge-user") mb-3">
+                        @(Model.IsStoreListing ? "Store Listing" : "User Listing")
+                    </div>
+
+                    <h2 class="details-title">@Model.Name</h2>
+                    <p><strong>Category:</strong> @Model.Category</p>
+                    <p><strong>Brand:</strong> @Model.Brand</p>
+                    <p><strong>Condition:</strong> @Model.Condition</p>
+                    <p><strong>Seller:</strong> @Model.SellerName</p>
+                    <p class="product-price">$@Model.Price</p>
+                    <p>@Model.Description</p>
+
+                    <div class="mt-4 action-buttons">
+                        <a asp-action="Index" class="btn details-btn">Back</a>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn edit-btn">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn delete-btn">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

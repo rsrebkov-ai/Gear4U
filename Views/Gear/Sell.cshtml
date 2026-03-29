@@ -1,0 +1,96 @@
+﻿@model Gear4U.Models.GearItem
+
+@{
+    ViewData["Title"] = "Sell Your Gear";
+}
+
+<section class="page-header modern-page-header">
+    <div class="container text-center">
+        <span class="mini-badge">Community Marketplace</span>
+        <h1>Sell Your Gear</h1>
+        <p>Add your instrument or music equipment to the marketplace.</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="form-box modern-form-box">
+            <form asp-action="Sell" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Brand" class="form-label"></label>
+                        <input asp-for="Brand" class="form-control" />
+                        <span asp-validation-for="Brand" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Category" class="form-label"></label>
+                        <select asp-for="Category" class="form-select">
+                            <option value="">Choose category</option>
+                            <option>Electric Guitar</option>
+                            <option>Acoustic Guitar</option>
+                            <option>Bass Guitar</option>
+                            <option>Amplifier</option>
+                            <option>Effect Pedal</option>
+                            <option>Accessories</option>
+                        </select>
+                        <span asp-validation-for="Category" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Condition" class="form-label"></label>
+                        <select asp-for="Condition" class="form-select">
+                            <option>New</option>
+                            <option>Like New</option>
+                            <option>Used</option>
+                            <option>Needs Repair</option>
+                        </select>
+                        <span asp-validation-for="Condition" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="form-label"></label>
+                        <input asp-for="Price" class="form-control" />
+                        <span asp-validation-for="Price" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="SellerName" class="form-label"></label>
+                        <input asp-for="SellerName" class="form-control" />
+                        <span asp-validation-for="SellerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="ImageUrl" class="form-label"></label>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="/images/products/my-guitar.jpg or image URL" />
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button type="submit" class="btn sell-btn">Add Listing</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

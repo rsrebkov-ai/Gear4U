@@ -1,0 +1,41 @@
+﻿@model Gear4U.Models.GearItem
+
+@{
+    ViewData["Title"] = "Delete Listing";
+}
+
+<section class="page-header modern-page-header">
+    <div class="container text-center">
+        <span class="mini-badge danger-badge">Warning</span>
+        <h1>Delete Listing</h1>
+        <p>Are you sure you want to remove this item?</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="details-card modern-details-card">
+            <div class="row align-items-center g-4">
+                <div class="col-md-5">
+                    <img src="@Model.ImageUrl" alt="@Model.Name" class="details-image" />
+                </div>
+
+                <div class="col-md-7">
+                    <h2 class="details-title">@Model.Name</h2>
+                    <p><strong>Category:</strong> @Model.Category</p>
+                    <p><strong>Brand:</strong> @Model.Brand</p>
+                    <p><strong>Condition:</strong> @Model.Condition</p>
+                    <p><strong>Seller:</strong> @Model.SellerName</p>
+                    <p class="product-price">$@Model.Price</p>
+                    <p>@Model.Description</p>
+
+                    <form asp-action="Delete" method="post" class="mt-4">
+                        <input asp-for="Id" type="hidden" />
+                        <button type="submit" class="btn delete-btn">Yes, Delete</button>
+                        <a asp-action="Index" class="btn details-btn">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

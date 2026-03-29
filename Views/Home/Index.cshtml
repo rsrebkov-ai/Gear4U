@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero-section modern-hero">
+    <div class="hero-overlay"></div>
+    <div class="container text-center hero-content">
+        <span class="mini-badge">Music Store + Marketplace</span>
+        <h1 class="hero-title">Welcome to Gear 4 U</h1>
+        <p class="hero-subtitle">Your Sound Starts Here</p>
+        <p class="hero-text">
+            Discover guitars, amps, pedals, and accessories, or list your own gear for sale in a modern music marketplace.
+        </p>
+
+        <div class="mt-4 hero-buttons">
+            <a asp-controller="Gear" asp-action="Index" class="btn shop-btn">Browse Shop</a>
+            <a asp-controller="Gear" asp-action="Sell" class="btn sell-btn">Sell Your Gear</a>
+        </div>
+    </div>
+</section>
+
+<section class="featured-section">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span class="mini-badge">Why Choose Us</span>
+            <h2 class="section-title">Built for Musicians</h2>
+            <p class="section-subtitle">A cleaner, smarter way to buy and sell music gear.</p>
+        </div>
+
+        <div class="row mt-5 g-4">
+            <div class="col-md-4">
+                <div class="category-card modern-card">
+                    <h3>Top Music Gear</h3>
+                    <p>Shop guitars, amps, pedals, and accessories with a clean, modern browsing experience.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="category-card modern-card">
+                    <h3>Community Listings</h3>
+                    <p>Users can post their own gear with prices, descriptions, and photos.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="category-card modern-card">
+                    <h3>Real Database</h3>
+                    <p>Your listings are stored dynamically with ASP.NET Core MVC and SQL database support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

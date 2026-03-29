@@ -1,0 +1,98 @@
+﻿@model IEnumerable<Gear4U.Models.GearItem>
+
+@{
+    ViewData["Title"] = "Shop";
+}
+
+<section class="page-header modern-page-header">
+    <div class="container text-center">
+        <span class="mini-badge">Gear 4 U Marketplace</span>
+        <h1>Shop</h1>
+        <p>Browse official store items and community listings in one place.</p>
+    </div>
+</section>
+
+<section class="products-section">
+    <div class="container">
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert custom-alert-success mb-4">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+
+        <form method="get" asp-action="Index" class="filter-box mb-5">
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-5">
+                    <label class="form-label form-label-light">Search</label>
+                    <input type="text"
+                           name="searchString"
+                           value="@ViewBag.SearchString"
+                           class="form-control"
+                           placeholder="Search by name, brand, or description..." />
+                </div>
+
+                <div class="col-lg-4">
+                    <label class="form-label form-label-light">Category</label>
+                    <select name="category" class="form-select">
+                        <option value="">All Categories</option>
+                        <option value="Electric Guitar" selected="@(ViewBag.Category == "Electric Guitar")">Electric Guitar</option>
+                        <option value="Acoustic Guitar" selected="@(ViewBag.Category == "Acoustic Guitar")">Acoustic Guitar</option>
+                        <option value="Bass Guitar" selected="@(ViewBag.Category == "Bass Guitar")">Bass Guitar</option>
+                        <option value="Amplifier" selected="@(ViewBag.Category == "Amplifier")">Amplifier</option>
+                        <option value="Effect Pedal" selected="@(ViewBag.Category == "Effect Pedal")">Effect Pedal</option>
+                        <option value="Accessories" selected="@(ViewBag.Category == "Accessories")">Accessories</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3 d-grid">
+                    <button type="submit" class="btn shop-btn">Filter Items</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-xl-4 col-md-6">
+                    <div class="product-card modern-product-card">
+                        <div class="product-image-wrap">
+                            <img src="@item.ImageUrl" alt="@item.Name" class="product-image" />
+                            <div class="listing-badge @(item.IsStoreListing ? "badge-store" : "badge-user")">
+                                @(item.IsStoreListing ? "Store Listing" : "User Listing")
+                            </div>
+                        </div>
+
+                        <div class="card-content">
+                            <h3>@item.Name</h3>
+                            <p class="product-type">@item.Category</p>
+
+                            <div class="product-meta">
+                                <span><strong>Brand:</strong> @item.Brand</span>
+                                <span><strong>Condition:</strong> @item.Condition</span>
+                            </div>
+
+                            <p><strong>Seller:</strong> @item.SellerName</p>
+                            <p class="product-price">$@item.Price</p>
+                            <p class="product-description">@item.Description</p>
+
+                            <div class="action-buttons">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn details-btn">Details</a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn edit-btn">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn delete-btn">Delete</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="info-box mt-4">
+                <p>No items were found.</p>
+            </div>
+        }
+    </div>
+</section>
